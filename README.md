@@ -8,7 +8,6 @@ ComfyUI nodes that make MiniMax H3 Image editing with reference pictures easier:
 
 An example workflow for 8 GB graphics cards is included. It's based on [vyrekai's MiniMax H3 Image workflows](https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows) (see [Credits](#credits)).
 
-<!-- SCREENSHOT: save your screenshot as docs/screenshot.png, or replace the line below with one pasted on GitHub -->
 <img width="903" height="692" alt="The Image References grid and the example workflow" src="https://github.com/user-attachments/assets/43de5877-4467-4163-a9e6-9ae63eb6779b" />
 
 

@@ -13,8 +13,7 @@ Repository = "https://github.com/Anshler/minimaxh3-grid-multi-image-helpers"
 #  Used by Comfy Registry https://registry.comfy.org
 
 [tool.comfy]
-# Your Comfy Registry publisher ID (create one at https://registry.comfy.org). It cannot be changed later.
-PublisherId = ""
+PublisherId = "anshler"
 DisplayName = "MiniMax H3 Grid Multi-Image Helpers"
 Icon = ""
 includes = []
