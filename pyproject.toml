@@ -1,0 +1,21 @@
+[project]
+name = "minimaxh3-grid-multi-image-helpers"
+description = "MiniMax H3 Image helpers: a 16-picture reference grid in one node, an output size chooser (aspect + megapixels / manual / Picture 1) and a before/after compare helper."
+version = "1.0.0"
+license = { file = "LICENSE" }
+dependencies = []
+classifiers = [
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/Anshler/minimaxh3-grid-multi-image-helpers"
+#  Used by Comfy Registry https://registry.comfy.org
+
+[tool.comfy]
+# Your Comfy Registry publisher ID (create one at https://registry.comfy.org). It cannot be changed later.
+PublisherId = ""
+DisplayName = "MiniMax H3 Grid Multi-Image Helpers"
+Icon = ""
+includes = []
+"requires-comfyui" = ">=0.48.0"

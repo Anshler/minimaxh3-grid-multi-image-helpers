@@ -1,0 +1,74 @@
+# MiniMax H3 Grid Multi-Image Helpers
+
+ComfyUI nodes that make MiniMax H3 Image editing with reference pictures easier:
+
+- **Image References**: up to 16 reference pictures in one node, shown as a 4x4 grid.
+- **Output Size**: picks the output size by aspect ratio and megapixels, by exact width and height, or from Picture 1.
+- **Picture 1 for Compare (or output)**: lets you compare the result with Picture 1 on a before/after slider.
+
+An example workflow for 8 GB graphics cards is included.
+
+## Nodes
+
+### Image References
+- **Adding pictures:** use **+ Add images**, click an empty card, or drop image files onto the grid.
+- **Reordering:** drag a card, or use its ◀ ▶ arrows.
+- **Replacing and removing:** click a picture to replace it, or click ✕ to remove it.
+- **Numbering:** the grid never has gaps, so card N is always `<Picture N>` in your prompt.
+- **Output:** one `references` output carrying all the pictures in order. Connect it to the conditioning node below.
+
+### MiniMax H3 Image Conditioning (references)
+This is ComfyUI's built-in **MiniMax H3 Image Conditioning**, with a single `references` input instead of separate `image_1`, `image_2`, ... sockets.
+- **With no pictures:** it runs as text-to-image.
+- **With pictures:** it edits `<Picture 1>`, using the other pictures as references.
+
+### Output Size
+Choose a `size_mode`. The node shows only the fields that mode uses.
+
+| size_mode | Fields | Result |
+|---|---|---|
+| aspect ratio + megapixels | aspect_ratio, megapixels | Same sizes as ComfyUI's Resolution Selector |
+| manual width x height | width, height | Your exact size |
+| Picture 1 size | none | Picture 1's size, scaled down to 16 MP if bigger |
+
+Every size is rounded to a multiple of 32. For Picture 1 size, connect Image References to its `references` input.
+
+### Picture 1 for Compare (or output)
+Feeds `image_b` of an image comparer. Connect the generated image to both the comparer's `image_a` and this node's `image` input.
+- **With pictures:** it outputs Picture 1, fitted into the result's frame (centred, with black bars where the shapes differ) so the slider lines up.
+- **With no pictures:** it passes the result through, so the comparer shows the result on both sides.
+
+### Load Image (empty = skip)
+A Load Image node whose list starts with **(none)**. On (none) it outputs nothing, so nodes with optional image inputs skip it.
+
+## Installing
+
+- **ComfyUI Manager:** search for `minimaxh3-grid-multi-image-helpers`, or open the example workflow and use **Install Missing Custom Nodes**.
+- **comfy-cli:** `comfy node install minimaxh3-grid-multi-image-helpers`
+- **By hand:** in `ComfyUI/custom_nodes/`, run `git clone https://github.com/Anshler/minimaxh3-grid-multi-image-helpers`.
+
+Restart ComfyUI and refresh the browser afterwards. The pack has no extra Python dependencies.
+
+## Example workflow
+
+`example_workflows/MiniMax H3 Image - Reference Grid (8 GB VRAM).json` appears in ComfyUI's **Templates** browser under this pack once it's installed. Its comparer is **Image Comparer** from [rgthree-comfy](https://github.com/rgthree/rgthree-comfy), which ComfyUI Manager can install for you.
+
+It needs three model files:
+
+| File | Folder | Size |
+|---|---|---|
+| `minimax_h3_image_pruned_int8_convrot.safetensors` | `models/diffusion_models` | 21 GB |
+| `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | `models/text_encoders` | 15.7 GB |
+| `minimax_h3_image_vae_fp16.safetensors` | `models/vae` | 1.2 GB |
+
+The workflow's **How to use** note explains each setting.
+
+## Good to know
+
+- **Your pictures aren't in shared workflows.** Added pictures are uploaded to ComfyUI's `input` folder, and the grid saves only their filenames. Anyone you share a workflow with needs the picture files too, or the cards show "missing".
+- **Fewer pictures is faster.** Every reference picture slows each step; 4 or fewer is the sweet spot on 8 GB.
+- **Tested setup:** ComfyUI 0.48.2 with frontend 1.61.17 on Windows, in the classic node view. The new "Nodes 2.0" view hasn't been tested.
+
+## Licence
+
+GPL-3.0. See [LICENSE](LICENSE).
