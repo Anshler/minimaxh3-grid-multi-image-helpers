@@ -1,7 +1,7 @@
 [project]
 name = "minimaxh3-grid-multi-image-helpers"
 description = "MiniMax H3 Image helpers: a 16-picture reference grid in one node, an output size chooser (aspect + megapixels / manual / Picture 1) and a before/after compare helper."
-version = "1.0.0"
+version = "1.0.1"
 license = { file = "LICENSE" }
 dependencies = []
 classifiers = [
