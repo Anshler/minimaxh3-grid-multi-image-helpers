@@ -6,7 +6,10 @@ ComfyUI nodes that make MiniMax H3 Image editing with reference pictures easier:
 - **Output Size**: picks the output size by aspect ratio and megapixels, by exact width and height, or from Picture 1.
 - **Picture 1 for Compare (or output)**: lets you compare the result with Picture 1 on a before/after slider.
 
-An example workflow for 8 GB graphics cards is included.
+An example workflow for 8 GB graphics cards is included. It's based on [vyrekai's MiniMax H3 Image workflows](https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows) (see [Credits](#credits)).
+
+<!-- SCREENSHOT: save your screenshot as docs/screenshot.png, or replace the line below with one pasted on GitHub -->
+![The Image References grid and the example workflow](docs/screenshot.png)
 
 ## Nodes
 
@@ -69,6 +72,18 @@ The workflow's **How to use** note explains each setting.
 - **Fewer pictures is faster.** Every reference picture slows each step; 4 or fewer is the sweet spot on 8 GB.
 - **Tested setup:** ComfyUI 0.48.2 with frontend 1.61.17 on Windows, in the classic node view. The new "Nodes 2.0" view hasn't been tested.
 
+## Credits
+
+The example workflow is adapted from `minimax_h3_image_8gb_vram.json` in **[MiniMax H3 Image: ComfyUI workflows for 8, 12 and 16 GB VRAM](https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows)** by [vyrekai](https://huggingface.co/vyrekai). The original model, sampler, decode and prompt-upsampler setup, and most of the *How to use* notes, are theirs.
+
+Changes made in this version:
+- The 10 separate Load Image slots are replaced by the **Image References** grid (up to 16 pictures).
+- MiniMax H3 Image Conditioning is replaced by **MiniMax H3 Image Conditioning (references)**.
+- The aspect-ratio, megapixel and draft-switch nodes are replaced by **Output Size**.
+- A before/after compare is added: rgthree's **Image Comparer** with **Picture 1 for Compare (or output)**.
+- The *How to use* note is updated to match, and the layout is rearranged.
+
 ## Licence
 
-GPL-3.0. See [LICENSE](LICENSE).
+- **The nodes** (`__init__.py`, `web/`): GPL-3.0. See [LICENSE](LICENSE).
+- **The example workflow** (`example_workflows/`): Apache-2.0, the licence of the original it's adapted from. See [example_workflows/LICENSE-Apache-2.0.txt](example_workflows/LICENSE-Apache-2.0.txt).
